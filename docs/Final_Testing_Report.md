@@ -37,9 +37,9 @@ The proposed refactoring includes reusable result creation, centralized search v
 | Integration Testing | 7 |
 | Boundary Testing | 8 |
 | P2 Features | 17 |
-| P3 Features | 20 |
+| P3 Features | 16 |
 | Refactoring | 6 |
-| Total | 89 |
+| Total | 85 |
 
 Actual executed tests: Pending
 
@@ -137,7 +137,7 @@ The performance testing results demonstrate that the Document Content Search & R
 
 ## 8. Acceptance Testing
 
-Twenty manual acceptance test cases are planned to verify document loading, searching, ranking, filtering, search history, error handling and application termination.
+Twenty manual acceptance test cases are planned to verify document loading, searching, ranking, filtering, error handling and application termination.
 
 Passed: Pending
 

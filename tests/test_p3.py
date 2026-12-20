@@ -16,13 +16,6 @@ from search_engine import (
     search_documents
 )
 
-from history_manager import (
-    create_history_entry,
-    add_history,
-    clear_history,
-    format_history
-)
-
 
 class TestP3Features(unittest.TestCase):
 
@@ -167,66 +160,6 @@ class TestP3Features(unittest.TestCase):
         )
 
         self.assertEqual(len(results), 2)
-
-    def test_create_history_entry(self):
-
-        results = [
-            {
-                "filename": "sample1.txt",
-                "occurrences": 2
-            }
-        ]
-
-        entry = create_history_entry(
-            "Python",
-            "keyword",
-            "all",
-            "documents",
-            3,
-            results
-        )
-
-        self.assertEqual(
-            entry["total_occurrences"], 2
-        )
-
-        self.assertEqual(
-            entry["matching_documents"], 1
-        )
-
-    def test_add_history(self):
-
-        history = []
-
-        entry = {"query": "Python"}
-
-        updated_history = add_history(
-            history, entry
-        )
-
-        self.assertEqual(
-            len(updated_history), 1
-        )
-
-        self.assertEqual(len(history), 0)
-
-    def test_clear_history(self):
-
-        history = [{"query": "Python"}]
-
-        self.assertEqual(
-            clear_history(history),
-            []
-        )
-
-        self.assertEqual(len(history), 1)
-
-    def test_empty_history(self):
-
-        self.assertEqual(
-            format_history([]),
-            "No search history available."
-        )
 
 
 if __name__ == "__main__":

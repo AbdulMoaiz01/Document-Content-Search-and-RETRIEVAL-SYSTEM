@@ -10,13 +10,6 @@ from search_engine import search_documents
 
 from result_handler import display_results
 
-from history_manager import (
-    create_history_entry,
-    add_history,
-    clear_history,
-    display_history
-)
-
 
 def display_title():
 
@@ -35,10 +28,8 @@ def display_menu():
     print("4. OR Search")
     print("5. Advanced Keyword Search")
     print("6. Change File-Type Filter")
-    print("7. View Search History")
-    print("8. Clear Search History")
-    print("9. Change Document Folder")
-    print("10. Exit")
+    print("7. Change Document Folder")
+    print("8. Exit")
     print("===============================")
 
 
@@ -119,8 +110,7 @@ def select_file_type():
 
 
 def run_search(
-    documents, mode, file_type,
-    folder_path, history
+    documents, mode, file_type
 ):
 
     selected_documents = filter_documents(
@@ -134,7 +124,7 @@ def run_search(
             "for the selected file type."
         )
 
-        return history
+        return
 
     if mode == "and":
 
@@ -170,22 +160,9 @@ def run_search(
             len(selected_documents)
         )
 
-        entry = create_history_entry(
-            query,
-            mode,
-            file_type,
-            folder_path,
-            len(selected_documents),
-            results
-        )
-
-        return add_history(history, entry)
-
     except ValueError as error:
 
         print(f"Search error: {error}")
-
-        return history
 
 
 def main():
@@ -197,8 +174,6 @@ def main():
     documents = prepare_documents(folder_path)
 
     file_type = "all"
-
-    history = []
 
     search_modes = {
         "1": "keyword",
@@ -225,12 +200,10 @@ def main():
 
         if choice in search_modes:
 
-            history = run_search(
+            run_search(
                 documents,
                 search_modes[choice],
-                file_type,
-                folder_path,
-                history
+                file_type
             )
 
         elif choice == "6":
@@ -253,33 +226,13 @@ def main():
 
         elif choice == "7":
 
-            display_history(history)
-
-        elif choice == "8":
-
-            confirmation = input(
-                "Clear all search history? (y/n): "
-            ).strip().lower()
-
-            if confirmation == "y":
-
-                history = clear_history(history)
-
-                print("Search history cleared.")
-
-            else:
-
-                print("History was not cleared.")
-
-        elif choice == "9":
-
             folder_path = get_folder_path()
 
             documents = prepare_documents(
                 folder_path
             )
 
-        elif choice == "10":
+        elif choice == "8":
 
             print(
                 "\nThank you for using our system."
